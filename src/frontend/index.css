@@ -1,0 +1,199 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Font Faces ── */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque[opsz,wdth,wght].woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cabinet Grotesk";
+  src: url("/assets/fonts/CabinetGrotesk-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "General Sans";
+  src: url("/assets/fonts/GeneralSans-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* ── Navy + Gold Design System ── */
+    --background: 0.97 0.005 250;
+    --foreground: 0.15 0.025 255;
+    --card: 1 0 0;
+    --card-foreground: 0.15 0.025 255;
+    --popover: 1 0 0;
+    --popover-foreground: 0.15 0.025 255;
+
+    /* Primary = Deep Navy */
+    --primary: 0.22 0.06 255;
+    --primary-foreground: 0.98 0 0;
+
+    /* Secondary = Light Gold/Amber */
+    --secondary: 0.94 0.04 80;
+    --secondary-foreground: 0.22 0.06 255;
+
+    /* Muted = Soft slate */
+    --muted: 0.94 0.005 250;
+    --muted-foreground: 0.5 0.015 255;
+
+    /* Accent = Gold */
+    --accent: 0.78 0.12 75;
+    --accent-foreground: 0.15 0 0;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 0.88 0.01 250;
+    --input: 0.9 0.01 250;
+    --ring: 0.55 0.06 255;
+
+    /* Charts */
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+
+    /* Sidebar = Navy */
+    --sidebar: 0.18 0.055 255;
+    --sidebar-foreground: 0.95 0.01 80;
+    --sidebar-primary: 0.78 0.12 75;
+    --sidebar-primary-foreground: 0.15 0 0;
+    --sidebar-accent: 0.26 0.065 255;
+    --sidebar-accent-foreground: 0.95 0 0;
+    --sidebar-border: 0.28 0.05 255;
+    --sidebar-ring: 0.55 0.06 255;
+
+    /* Custom brand tokens */
+    --navy-900: 0.14 0.055 255;
+    --navy-800: 0.18 0.055 255;
+    --navy-700: 0.24 0.06 255;
+    --navy-600: 0.32 0.065 255;
+    --gold-500: 0.78 0.14 75;
+    --gold-400: 0.86 0.12 78;
+    --gold-300: 0.92 0.09 80;
+  }
+
+  .dark {
+    --background: 0.14 0.045 255;
+    --foreground: 0.95 0.005 80;
+    --card: 0.18 0.05 255;
+    --card-foreground: 0.95 0.005 80;
+    --popover: 0.2 0.05 255;
+    --popover-foreground: 0.95 0.005 80;
+
+    --primary: 0.78 0.14 75;
+    --primary-foreground: 0.15 0 0;
+
+    --secondary: 0.24 0.06 255;
+    --secondary-foreground: 0.9 0.005 80;
+
+    --muted: 0.22 0.05 255;
+    --muted-foreground: 0.65 0.02 255;
+
+    --accent: 0.86 0.12 78;
+    --accent-foreground: 0.15 0 0;
+
+    --destructive: 0.704 0.191 22.216;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 0.28 0.05 255;
+    --input: 0.26 0.05 255;
+    --ring: 0.78 0.12 75;
+
+    --chart-1: 0.78 0.14 75;
+    --chart-2: 0.696 0.17 162.48;
+    --chart-3: 0.769 0.188 70.08;
+    --chart-4: 0.627 0.265 303.9;
+    --chart-5: 0.645 0.246 16.439;
+
+    --sidebar: 0.14 0.05 255;
+    --sidebar-foreground: 0.95 0.005 80;
+    --sidebar-primary: 0.78 0.14 75;
+    --sidebar-primary-foreground: 0.15 0 0;
+    --sidebar-accent: 0.22 0.055 255;
+    --sidebar-accent-foreground: 0.95 0 0;
+    --sidebar-border: 0.24 0.05 255;
+    --sidebar-ring: 0.78 0.14 75;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "General Sans", sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* ── Custom utility classes ── */
+@layer utilities {
+  .font-display {
+    font-family: "Bricolage Grotesque", sans-serif;
+  }
+
+  .font-heading {
+    font-family: "Cabinet Grotesk", sans-serif;
+  }
+
+  .text-gold {
+    color: oklch(var(--gold-500));
+  }
+
+  .bg-navy {
+    background-color: oklch(var(--navy-900));
+  }
+
+  .bg-navy-800 {
+    background-color: oklch(var(--navy-800));
+  }
+
+  .bg-gold {
+    background-color: oklch(var(--gold-500));
+  }
+
+  .border-gold {
+    border-color: oklch(var(--gold-500));
+  }
+
+  .svaan-gradient {
+    background: linear-gradient(
+      135deg,
+      oklch(var(--navy-900)) 0%,
+      oklch(var(--navy-700)) 50%,
+      oklch(0.20 0.08 270) 100%
+    );
+  }
+
+  .gold-gradient {
+    background: linear-gradient(
+      90deg,
+      oklch(var(--gold-500)) 0%,
+      oklch(var(--gold-300)) 100%
+    );
+  }
+
+  .card-hover {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -12px oklch(var(--navy-900) / 0.25);
+  }
+}
